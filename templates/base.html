@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>{% block title %}藥塵煉藥指南{% endblock %}</title>
+    <!-- 使用 Replit 主題的 Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <!-- Font Awesome 圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lightbox 用於圖片查看 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+    <!-- 自定義 CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css', _external=True, _scheme='https') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body data-bs-theme="dark">
+    <!-- 導航欄 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index', _external=True, _scheme='https') }}">
+                <i class="fas fa-pills me-2"></i>
+                藥塵煉藥指南
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == url_for('index') %}active{% endif %}" href="{{ url_for('index', _external=True, _scheme='https') }}">
+                            <i class="fas fa-home me-1"></i> 首頁
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index', _external=True, _scheme='https') }}#medicine-search">
+                            <i class="fas fa-search me-1"></i> 藥名搜索
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index', _external=True, _scheme='https') }}#organs-section">
+                            <i class="fas fa-heartbeat me-1"></i> 藥物-臟腑
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('index', _external=True, _scheme='https') }}#diseases-section">
+                            <i class="fas fa-disease me-1"></i> 藥物-病症
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="siteNavDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-sitemap me-1"></i> 網站導覽
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="siteNavDropdown">
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('index', _external=True, _scheme='https') }}#medicine-search">
+                                    <i class="fas fa-search me-2"></i> 藥名搜索
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('index', _external=True, _scheme='https') }}#organs-section">
+                                    <i class="fas fa-heartbeat me-2"></i> 藥物-臟腑
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ url_for('index', _external=True, _scheme='https') }}#diseases-section">
+                                    <i class="fas fa-disease me-2"></i> 藥物-病症
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容 -->
+    <main class="container py-4">
+        <!-- 顯示 Flash 訊息 -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="關閉"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="footer mt-auto py-3 bg-dark">
+        <div class="container text-center">
+            <span class="text-muted">© 2025 藥物查詢系統 - 提供醫藥資訊參考</span>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery (一些插件可能需要) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Lightbox JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+    <!-- 自定義 JS -->
+    {% block extra_js %}{% endblock %}
+    <!-- 平滑滾動 JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 抓取所有帶有錨點的導航鏈接（包括主導航欄和下拉選單）
+            const navLinks = document.querySelectorAll('.navbar-nav a[href^="{{ url_for("index", _external=True, _scheme='https') }}#"], .dropdown-menu a[href^="{{ url_for("index", _external=True, _scheme='https') }}#"]');
+            
+            // 為每個鏈接添加點擊事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 防止默認錨點跳轉
+                    e.preventDefault();
+                    
+                    // 獲取目標錨點ID
+                    const targetId = this.getAttribute('href').split('#')[1];
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        // 平滑滾動到目標位置
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70, // 70px 的頂部偏移，避免被導航欄覆蓋
+                            behavior: 'smooth'
+                        });
+                        
+                        // 如果是從下拉選單點擊的，關閉下拉選單
+                        const dropdown = this.closest('.dropdown-menu');
+                        if (dropdown) {
+                            const dropdownToggle = document.querySelector('[data-bs-toggle="dropdown"]');
+                            if (dropdownToggle) {
+                                // 使用 Bootstrap API 關閉下拉選單
+                                const bsDropdown = bootstrap.Dropdown.getInstance(dropdownToggle);
+                                if (bsDropdown) {
+                                    bsDropdown.hide();
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

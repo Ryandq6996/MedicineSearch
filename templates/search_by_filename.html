@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+
+{% block title %}藥塵煉藥指南 - 檔名搜索結果{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+            <i class="fas fa-search me-2"></i> 檔名搜索: "{{ keyword }}"
+        </h2>
+        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i> 返回首頁
+        </a>
+    </div>
+    
+    {% if error %}
+    <div class="alert alert-danger" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i> 搜索過程中發生錯誤，請嘗試其他關鍵字或聯繫管理員。
+    </div>
+    {% endif %}
+    
+    {% if not files %}
+        <div class="alert alert-info" role="alert">
+            <i class="fas fa-info-circle me-2"></i> 未找到用途說明包含 "{{ keyword }}" 的藥物圖片。
+        </div>
+        
+        <div class="mt-4">
+            <h4>建議嘗試：</h4>
+            <ul>
+                <li>使用更簡短的關鍵詞</li>
+                <li>檢查關鍵詞拼寫</li>
+                <li>嘗試使用器官名稱搜索資料夾</li>
+            </ul>
+        </div>
+    {% else %}
+        <div class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle me-2"></i> 找到 {{ files|length }} 個用途說明包含 "{{ keyword }}" 的藥物圖片
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">搜索類型</h5>
+                <div class="btn-group" role="group">
+                    <a href="{{ url_for('search_results', keyword=keyword) }}" class="btn btn-outline-primary">
+                        <i class="fas fa-folder me-1"></i> 資料夾搜索
+                    </a>
+                    <a href="{{ url_for('search_by_filename', keyword=keyword) }}" class="btn btn-primary">
+                        <i class="fas fa-file-image me-1"></i> 檔名搜索
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">搜索結果 - 依用途說明</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>縮圖</th>
+                                        <th>用途說明</th>
+                                        <th>所屬資料夾</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for file in files %}
+                                    <tr>
+                                        <td style="width: 100px">
+                                            <a href="{{ url_for('medicine_detail', file_id=file.id) }}" class="d-block">
+                                                <img src="{{ file.direct_image_url }}" class="img-thumbnail" alt="{{ file.name }}" style="max-height: 80px; max-width: 100%;">
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="{{ url_for('medicine_detail', file_id=file.id) }}" class="text-decoration-none">
+                                                <strong>
+                                                    {% if file.traditional_name is defined %}
+                                                        {{ file.traditional_name }} <small class="text-muted">(簡體: {{ file.name }})</small>
+                                                    {% else %}
+                                                        {{ file.name }}
+                                                    {% endif %}
+                                                </strong>
+                                            </a>
+                                            {% if file.description %}
+                                            <p class="small text-muted mb-0">{{ file.description }}</p>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">{{ file.folderName }}</span>
+                                        </td>
+                                        <td>
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <a href="{{ url_for('medicine_detail', file_id=file.id) }}" class="btn btn-outline-info">
+                                                    <i class="fas fa-info-circle"></i> 詳細
+                                                </a>
+                                                <a href="{{ file.webViewLink }}" target="_blank" class="btn btn-outline-secondary">
+                                                    <i class="fas fa-external-link-alt"></i> 檢視
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">圖片庫</h5>
+                    </div>
+                    <div class="card-body gallery-container">
+                        <div class="row">
+                            {% for file in files %}
+                            <div class="col-md-3 col-sm-4 col-6 mb-3">
+                                <div class="card h-100">
+                                    <a href="{{ url_for('medicine_detail', file_id=file.id) }}" class="card-img-link">
+                                        <img src="{{ file.direct_image_url }}" class="card-img-top" alt="{{ file.name }}" loading="lazy">
+                                    </a>
+                                    <div class="card-body p-2">
+                                        <p class="card-title small mb-0">
+                                            {% if file.traditional_name is defined %}
+                                                {{ file.traditional_name }}
+                                            {% else %}
+                                                {{ file.name }}
+                                            {% endif %}
+                                        </p>
+                                        <p class="card-text smaller text-muted">{{ file.folderName }}</p>
+                                        <a href="{{ url_for('medicine_detail', file_id=file.id) }}" class="btn btn-sm btn-outline-info w-100">
+                                            <i class="fas fa-info-circle me-1"></i> 詳細
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 圖片錯誤處理
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            img.onerror = function() {
+                console.log('圖片載入失敗:', this.src);
+                this.src = '/static/images/image-placeholder.png';
+                this.alt = '圖片無法載入';
+            };
+            
+            img.onload = function() {
+                console.log('圖片載入成功:', this.src);
+            };
+        });
+    });
+</script>
+{% endblock %}

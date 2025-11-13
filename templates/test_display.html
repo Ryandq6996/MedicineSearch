@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+
+{% block title %}藥物圖片測試頁面{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row my-4">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h2 class="h4 mb-0">藥物圖片與檔案名稱測試頁面</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">這個頁面展示一些常見藥物的圖片和檔案名稱，不依賴 Google Drive API，方便您進行檢視。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 心臟藥物測試區 -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="border-bottom pb-2 mb-4">心臟相關藥物</h3>
+        </div>
+        
+        <!-- 藥物1 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">阿司匹林 (Aspirin)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/H_aspirin.svg/480px-H_aspirin.svg.png" 
+                         alt="阿司匹林結構式" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">aspirin.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">用於抗血小板聚集，預防心臟病發作和中風。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/H_aspirin.svg/480px-H_aspirin.svg.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 藥物2 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">氨氯地平 (Amlodipine)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Amlodipine.svg/480px-Amlodipine.svg.png" 
+                         alt="氨氯地平結構式" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">amlodipine.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">鈣通道阻滯劑，用於治療高血壓和心絞痛。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Amlodipine.svg/480px-Amlodipine.svg.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 藥物3 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">美托洛爾 (Metoprolol)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Metoprolol.svg/480px-Metoprolol.svg.png" 
+                         alt="美托洛爾結構式" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">metoprolol.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">β受體阻斷劑，用於治療高血壓、心絞痛和心臟衰竭。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Metoprolol.svg/480px-Metoprolol.svg.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 糖尿病藥物測試區 -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="border-bottom pb-2 mb-4">糖尿病相關藥物</h3>
+        </div>
+        
+        <!-- 藥物4 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">二甲雙胍 (Metformin)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Metformin.svg/480px-Metformin.svg.png" 
+                         alt="二甲雙胍結構式" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">metformin.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">第一線口服降血糖藥物，可促進胰島素敏感性，降低肝臟葡萄糖生成。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Metformin.svg/480px-Metformin.svg.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 藥物5 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">格列美脲 (Glimepiride)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Glimepiride.svg/480px-Glimepiride.svg.png" 
+                         alt="格列美脲結構式" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">glimepiride.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">磺醯脲類藥物，刺激胰島β細胞釋放胰島素，降低血糖。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Glimepiride.svg/480px-Glimepiride.svg.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 藥物6 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">胰島素 (Insulin)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Insulin_hexamer_with_phenol.png/480px-Insulin_hexamer_with_phenol.png" 
+                         alt="胰島素結構" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">insulin.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">注射型藥物，用於調節血糖，主要用於第一型糖尿病患者和晚期第二型糖尿病患者。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Insulin_hexamer_with_phenol.png/480px-Insulin_hexamer_with_phenol.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 肝臟藥物測試區 -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="border-bottom pb-2 mb-4">肝臟相關藥物</h3>
+        </div>
+        
+        <!-- 藥物7 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">水飛薊素 (Silymarin)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Silymarin_from_milk_thistle.svg/480px-Silymarin_from_milk_thistle.svg.png" 
+                         alt="水飛薊素結構式" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">silymarin.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">從奶薊提取的黃酮類混合物，具有肝細胞保護作用，用於輔助治療肝炎和肝硬化。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Silymarin_from_milk_thistle.svg/480px-Silymarin_from_milk_thistle.svg.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 藥物8 -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-dark">
+                    <h5 class="card-title mb-0 text-center">恩替卡韋 (Entecavir)</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Entecavir.svg/480px-Entecavir.svg.png" 
+                         alt="恩替卡韋結構式" 
+                         class="img-fluid mb-3" 
+                         style="max-height: 180px;">
+                    <h6 class="card-subtitle mb-2 text-info">檔案名稱：</h6>
+                    <p class="text-white">entecavir.jpg</p>
+                    <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                    <p class="small">用於治療慢性B型肝炎，抑制病毒複製。</p>
+                </div>
+                <div class="card-footer">
+                    <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Entecavir.svg/480px-Entecavir.svg.png" target="_blank" class="btn btn-info w-100">
+                        <i class="fas fa-external-link-alt me-1"></i> 查看原圖
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

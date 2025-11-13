@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}搜索結果 - {{ keyword }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="mb-3">
+        <i class="fas fa-search me-2"></i>
+        「{{ keyword }}」的搜索結果
+    </h2>
+    
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">首頁</a></li>
+            <li class="breadcrumb-item active">搜索結果: {{ keyword }}</li>
+        </ol>
+    </nav>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            搜索時發生錯誤，請稍後再試或聯繫系統管理員。
+        </div>
+    {% elif not results %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            未找到與「{{ keyword }}」相關的藥物資訊。請嘗試其他關鍵字。
+        </div>
+        
+        <div class="card bg-light mt-4">
+            <div class="card-body">
+                <h5 class="card-title text-dark">您可能想搜索：</h5>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a href="{{ url_for('search', keyword='心') }}" class="btn btn-sm btn-outline-info">心臟</a>
+                    <a href="{{ url_for('search', keyword='肺') }}" class="btn btn-sm btn-outline-info">肺部</a>
+                    <a href="{{ url_for('search', keyword='腎') }}" class="btn btn-sm btn-outline-info">腎臟</a>
+                    <a href="{{ url_for('search', keyword='肝') }}" class="btn btn-sm btn-outline-info">肝臟</a>
+                    <a href="{{ url_for('search', keyword='糖尿病') }}" class="btn btn-sm btn-outline-info">糖尿病</a>
+                    <a href="{{ url_for('search', keyword='高血壓') }}" class="btn btn-sm btn-outline-info">高血壓</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p class="lead">找到 {{ results|length }} 個相關類別，共 {{ results|map(attribute='medicines')|map('length')|sum }} 種藥物</p>
+        
+        {% for folder in results %}
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h3 class="h5 mb-0">
+                        <i class="fas fa-folder-open me-2"></i>
+                        {{ folder.folder_name }}
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                        {% for medicine in folder.medicines %}
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-header bg-primary text-white">
+                                        <h6 class="card-title mb-0 text-center text-truncate">
+                                            {% if medicine.traditional_name is defined %}
+                                                {{ medicine.traditional_name }}
+                                            {% else %}
+                                                {{ medicine.name }}
+                                            {% endif %}
+                                        </h6>
+                                    </div>
+                                    <div class="card-img-top medicine-thumbnail d-flex align-items-center justify-content-center p-2" style="height: 200px; background-color: #f1f3f5;">
+                                        <a href="{{ medicine.direct_image_url or medicine.backupImageUrl }}" data-lightbox="medicine-gallery" data-title="{% if medicine.traditional_name is defined %}{{ medicine.traditional_name }}{% else %}{{ medicine.name }}{% endif %}" class="d-block w-100 h-100 text-center">
+                                            <img src="{{ medicine.direct_image_url or medicine.thumbnailLink }}" 
+                                                 alt="{% if medicine.traditional_name is defined %}{{ medicine.traditional_name }}{% else %}{{ medicine.name }}{% endif %}" 
+                                                 class="img-fluid medicine-image" 
+                                                 style="max-height: 100%; max-width: 100%; object-fit: contain; cursor: zoom-in;"
+                                                 data-original-src="{{ medicine.direct_image_url }}"
+                                                 data-backup-src="{{ medicine.thumbnailLink }}"
+                                                 data-third-src="{{ medicine.backupImageUrl }}"
+                                                 onerror="this.onerror=null; if(this.getAttribute('data-tried') === 'true') { this.src=this.getAttribute('data-third-src'); } else { this.src=this.getAttribute('data-backup-src'); this.setAttribute('data-tried', 'true'); }">
+                                        </a>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="card-subtitle mb-2 text-info">用途說明：</h6>
+                                        <p class="text-white">
+                                            {% if medicine.traditional_name is defined %}
+                                                {{ medicine.traditional_name }} 
+                                                <small class="text-light">(簡體: {{ medicine.name }})</small>
+                                            {% else %}
+                                                {{ medicine.name }}
+                                            {% endif %}
+                                        </p>
+                                        
+                                        {% if medicine.description %}
+                                            <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                                            <p class="card-text small text-white">{{ medicine.description }}</p>
+                                        {% endif %}
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="d-grid gap-2">
+                                            <a href="{{ url_for('medicine_detail', file_id=medicine.id) }}" class="btn btn-sm btn-info">
+                                                <i class="fas fa-info-circle me-1"></i> 詳細資訊
+                                            </a>
+                                            <a href="{{ medicine.direct_image_url or medicine.imageUrl }}" target="_blank" class="btn btn-sm btn-outline-info">
+                                                <i class="fas fa-external-link-alt me-1"></i> 開啟原圖
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        
+        <!-- 相關搜索建議 -->
+        <div class="card bg-light mt-4">
+            <div class="card-body">
+                <h5 class="card-title text-dark">相關搜索：</h5>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    {% for suggestion in [
+                        '心', '肺', '腎', '肝', '腸', '胃', '心肌梗塞', '高血壓', 
+                        '糖尿病', '關節炎', '哮喘', keyword + '炎', keyword + '病'
+                    ] %}
+                        {% if suggestion != keyword %}
+                            <a href="{{ url_for('search', keyword=suggestion) }}" class="btn btn-sm btn-outline-info">{{ suggestion }}</a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ folder_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="mb-3">
+        <i class="fas fa-folder-open me-2"></i>
+        {{ folder_name }}
+    </h2>
+    
+    <!-- 面包屑導航 -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">首頁</a></li>
+            {% for crumb in breadcrumbs %}
+                {% if loop.last %}
+                    <li class="breadcrumb-item active">{{ crumb.name }}</li>
+                {% else %}
+                    <li class="breadcrumb-item">
+                        <a href="{{ url_for('view_folder', folder_id=crumb.id) }}">{{ crumb.name }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ol>
+    </nav>
+</div>
+
+<!-- 子資料夾列表 -->
+{% if child_folders %}
+<div class="mb-5">
+    <h3 class="h4 mb-3">
+        <i class="fas fa-folder me-2 text-warning"></i>
+        子資料夾 ({{ child_folders|length }})
+    </h3>
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+        {% for subfolder in child_folders %}
+            <div class="col">
+                <div class="card h-100 border-warning">
+                    <div class="card-body text-center">
+                        {% set folder_display_name = subfolder.traditional_name if subfolder.traditional_name is defined else subfolder.name %}
+                        {% set organ_images = ['心', '肝', '肺', '胃', '脾', '腎', '膽'] %}
+                        
+                        {% if folder_display_name in organ_images %}
+                            <!-- 顯示器官封面圖片 -->
+                            <div class="mb-3" style="height: 120px; display: flex; align-items: center; justify-content: center;">
+                                <img src="{{ url_for('static', filename='images/' + folder_display_name + '.png') }}" 
+                                     alt="{{ folder_display_name }}" 
+                                     class="img-fluid"
+                                     style="max-height: 100%; max-width: 100%; object-fit: contain;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <i class="fas fa-folder fa-3x text-warning" style="display: none;"></i>
+                            </div>
+                        {% else %}
+                            <!-- 預設資料夾圖標 -->
+                            <i class="fas fa-folder fa-3x text-warning mb-3"></i>
+                        {% endif %}
+                        
+                        <h5 class="card-title">
+                            {{ folder_display_name }}
+                        </h5>
+                        {% if subfolder.description %}
+                            <p class="card-text small text-muted">{{ subfolder.description }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <a href="{{ url_for('view_folder', folder_id=subfolder.id) }}" class="btn btn-outline-warning btn-sm w-100">
+                            <i class="fas fa-folder-open me-1"></i> 開啟
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- 圖片列表 -->
+{% if images %}
+<div class="mb-4">
+    <h3 class="h4 mb-3">
+        <i class="fas fa-images me-2 text-info"></i>
+        藥物圖片 ({{ images|length }})
+    </h3>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        {% for image in images %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h6 class="card-title mb-0 text-center text-truncate">
+                            {% if image.traditional_name is defined %}
+                                {{ image.traditional_name }}
+                            {% else %}
+                                {{ image.name }}
+                            {% endif %}
+                        </h6>
+                    </div>
+                    <div class="card-img-top medicine-thumbnail d-flex align-items-center justify-content-center p-2" style="height: 200px; background-color: #f1f3f5;">
+                        <a href="{{ image.direct_image_url or image.backupImageUrl }}" data-lightbox="medicine-gallery" data-title="{% if image.traditional_name is defined %}{{ image.traditional_name }}{% else %}{{ image.name }}{% endif %}" class="d-block w-100 h-100 text-center">
+                            <img src="{{ image.direct_image_url or image.thumbnailLink }}" 
+                                 alt="{% if image.traditional_name is defined %}{{ image.traditional_name }}{% else %}{{ image.name }}{% endif %}" 
+                                 class="img-fluid medicine-image" 
+                                 style="max-height: 100%; max-width: 100%; object-fit: contain; cursor: zoom-in;"
+                                 data-original-src="{{ image.direct_image_url }}"
+                                 data-backup-src="{{ image.thumbnailLink }}"
+                                 data-third-src="{{ image.backupImageUrl }}"
+                                 onerror="this.onerror=null; if(this.getAttribute('data-tried') === 'true') { this.src=this.getAttribute('data-third-src'); } else { this.src=this.getAttribute('data-backup-src'); this.setAttribute('data-tried', 'true'); }">
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-info">藥物名稱：</h6>
+                        <p class="text-white">
+                            {% if image.traditional_name is defined %}
+                                {{ image.traditional_name }} 
+                                <small class="text-light">(簡體: {{ image.name }})</small>
+                            {% else %}
+                                {{ image.name }}
+                            {% endif %}
+                        </p>
+                        
+                        {% if image.description %}
+                            <h6 class="card-subtitle mb-2 text-info">說明：</h6>
+                            <p class="card-text small text-white">{{ image.description }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('medicine_detail', file_id=image.id) }}" class="btn btn-sm btn-info">
+                                <i class="fas fa-info-circle me-1"></i> 詳細資訊
+                            </a>
+                            <a href="{{ image.direct_image_url or image.imageUrl }}" target="_blank" class="btn btn-sm btn-outline-info">
+                                <i class="fas fa-external-link-alt me-1"></i> 開啟原圖
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- 如果既沒有子資料夾也沒有圖片 -->
+{% if not child_folders and not images %}
+<div class="alert alert-info">
+    <i class="fas fa-info-circle me-2"></i>
+    此資料夾目前是空的。
+</div>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-1"></i> 返回首頁
+    </a>
+</div>
+{% endblock %}

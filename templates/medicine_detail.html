@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}藥物詳情 - {% if medicine.traditional_name is defined %}{{ medicine.traditional_name }}{% else %}{{ medicine.name }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('index') }}">首頁</a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('search', keyword=medicine.parentName) }}">{{ medicine.parentName }}</a></li>
+            <li class="breadcrumb-item active">
+                {% if medicine.traditional_name is defined %}
+                    {{ medicine.traditional_name }}
+                {% else %}
+                    {{ medicine.name }}
+                {% endif %}
+            </li>
+        </ol>
+    </nav>
+    
+    <div class="row">
+        <div class="col-md-5 mb-4">
+            <div class="card bg-dark">
+                <div class="card-header bg-dark">
+                    <h3 class="h5 mb-0">藥物圖片：
+                        {% if medicine.traditional_name is defined %}
+                            {{ medicine.traditional_name }}
+                        {% else %}
+                            {{ medicine.name }}
+                        {% endif %}
+                    </h3>
+                </div>
+                <div class="card-body p-4 text-center" style="background-color: #2a2d3e;">
+                    <!-- 優先使用直接 API 獲取的圖片 URL -->
+                    <a href="{{ medicine.direct_image_url or medicine.downloadUrl or medicine.backupImageUrl }}" 
+                       data-lightbox="medicine-detail" 
+                       data-title="{{ medicine.name }}">
+                        <img src="{{ medicine.direct_image_url or medicine.thumbnailUrl or medicine.backupImageUrl }}" 
+                             alt="{{ medicine.name }}" 
+                             class="img-fluid rounded shadow-sm medicine-image" 
+                             style="max-height: 400px; max-width: 100%; cursor: zoom-in;"
+                             data-original-src="{{ medicine.direct_image_url }}"
+                             data-backup-src="{{ medicine.thumbnailUrl }}"
+                             data-third-src="{{ medicine.backupImageUrl }}"
+                             onerror="this.onerror=null; if(this.getAttribute('data-tried') === 'true') { this.src=this.getAttribute('data-third-src'); } else { this.src=this.getAttribute('data-backup-src'); this.setAttribute('data-tried', 'true'); }"
+                             />
+                    </a>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="{{ medicine.direct_image_url or medicine.downloadUrl }}" class="btn btn-info" download="{{ medicine.name }}">
+                            <i class="fas fa-download me-1"></i> 下載原圖
+                        </a>
+                        <a href="{{ medicine.viewUrl }}" target="_blank" class="btn btn-outline-info">
+                            <i class="fas fa-external-link-alt me-1"></i> 開啟原始頁面
+                        </a>
+                    </div>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">點擊圖片可以放大查看</small>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card bg-dark mt-3">
+                <div class="card-header bg-dark">
+                    <h3 class="h5 mb-0">檔案資訊</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">用途說明</dt>
+                        <dd class="col-sm-8 text-info">
+                            {% if medicine.traditional_name is defined %}
+                                {{ medicine.traditional_name }} <small class="text-muted">(簡體: {{ medicine.name }})</small>
+                            {% else %}
+                                {{ medicine.name }}
+                            {% endif %}
+                        </dd>
+                        
+                        <dt class="col-sm-4">檔案類型</dt>
+                        <dd class="col-sm-8">{{ medicine.mimeType }}</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-header bg-dark">
+                    <h1 class="h3 mb-0">
+                        {% if medicine.traditional_name is defined %}
+                            {{ medicine.traditional_name }}
+                        {% else %}
+                            {{ medicine.name }}
+                        {% endif %}
+                    </h1>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">所屬分類</dt>
+                        <dd class="col-sm-8">{{ medicine.parentName }}</dd>
+                        
+                        <dt class="col-sm-4">用途說明</dt>
+                        <dd class="col-sm-8">
+                            {% if medicine.traditional_name is defined %}
+                                {{ medicine.traditional_name }} <small class="text-muted">(簡體: {{ medicine.name }})</small>
+                            {% else %}
+                                {{ medicine.name }}
+                            {% endif %}
+                        </dd>
+                        
+                        {% if medicine.description %}
+                        <dt class="col-sm-4">藥物描述</dt>
+                        <dd class="col-sm-8">{{ medicine.description }}</dd>
+                        {% endif %}
+                        
+                        <dt class="col-sm-4">建立時間</dt>
+                        <dd class="col-sm-8">{{ medicine.createdTime }}</dd>
+                        
+                        <dt class="col-sm-4">更新時間</dt>
+                        <dd class="col-sm-8">{{ medicine.modifiedTime }}</dd>
+                    </dl>
+                    
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        本系統提供的藥物資訊僅供參考，請遵循醫師或藥師的建議使用藥物。
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('search', keyword=medicine.parentName) }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i> 返回列表
+                        </a>
+                        <a href="{{ medicine.webViewLink }}" target="_blank" class="btn btn-info">
+                            <i class="fas fa-external-link-alt me-1"></i> 查看原始檔案
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 相關藥物建議將在未來版本中添加 -->
+            <div class="card mt-4">
+                <div class="card-header bg-dark">
+                    <h2 class="h5 mb-0">溫馨提示</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="mb-0">
+                        <li>藥物使用前請詳閱說明書或諮詢專業醫師、藥師</li>
+                        <li>請遵照醫囑按時按量服用藥物</li>
+                        <li>如有任何不適反應，請立即就醫</li>
+                        <li>請將藥物存放在兒童無法接觸的地方</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

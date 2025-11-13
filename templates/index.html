@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block title %}藥塵煉藥指南 - 首頁{% endblock %}
+
+{% block content %}
+<div class="home-hero">
+    <div class="px-4 py-5 text-center">
+        <img src="{{ url_for('static', filename='images/藥塵.jpg') }}" alt="藥塵" class="img-fluid mb-4 hero-image rounded-circle" style="max-width: 150px;">
+        <h1 class="display-5 fw-bold mb-4">藥塵煉藥指南</h1>
+        <div class="col-lg-6 mx-auto">
+            <p class="lead mb-4">
+                透過輸入器官或疾病關鍵字，快速查找相關藥物資訊。
+                我們的系統連接到 Google Drive 上整理好的藥物圖片資料庫，讓您方便地找到所需資訊。
+            </p>
+        
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i> {{ error }}
+        </div>
+        {% endif %}
+        
+        <div class="card bg-dark p-4 mb-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-12">
+                    <h5 class="card-title mb-3">搜索示例：</h5>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{{ url_for('search', keyword='肝') }}" class="btn btn-outline-danger m-1">
+                    <img src="{{ url_for('static', filename='images/肝.png') }}" alt="肝" class="organ-icon me-1" style="width: 20px; height: 20px;"> 肝
+                </a>
+                <a href="{{ url_for('search', keyword='心') }}" class="btn btn-outline-danger m-1">
+                    <img src="{{ url_for('static', filename='images/心.png') }}" alt="心" class="organ-icon me-1" style="width: 20px; height: 20px;"> 心
+                </a>
+                <a href="{{ url_for('search', keyword='脾') }}" class="btn btn-outline-danger m-1">
+                    <img src="{{ url_for('static', filename='images/脾.png') }}" alt="脾" class="organ-icon me-1" style="width: 20px; height: 20px;"> 脾
+                </a>
+                <a href="{{ url_for('search', keyword='肺') }}" class="btn btn-outline-danger m-1">
+                    <img src="{{ url_for('static', filename='images/肺.png') }}" alt="肺" class="organ-icon me-1" style="width: 20px; height: 20px;"> 肺
+                </a>
+                <a href="{{ url_for('search', keyword='腎') }}" class="btn btn-outline-danger m-1">
+                    <img src="{{ url_for('static', filename='images/腎.png') }}" alt="腎" class="organ-icon me-1" style="width: 20px; height: 20px;"> 腎
+                </a>
+                <a href="{{ url_for('search', keyword='胃') }}" class="btn btn-outline-danger m-1">
+                    <img src="{{ url_for('static', filename='images/胃.png') }}" alt="胃" class="organ-icon me-1" style="width: 20px; height: 20px;"> 胃
+                </a>
+                <a href="{{ url_for('search', keyword='膽') }}" class="btn btn-outline-danger m-1">
+                    <img src="{{ url_for('static', filename='images/膽.png') }}" alt="膽" class="organ-icon me-1" style="width: 20px; height: 20px;"> 膽
+                </a>
+                <a href="{{ url_for('search', keyword='糖尿病') }}" class="btn btn-outline-info m-1">
+                    <i class="fas fa-syringe me-1"></i> 糖尿病
+                </a>
+                <a href="{{ url_for('search', keyword='高血壓') }}" class="btn btn-outline-info m-1">
+                    <i class="fas fa-heartbeat me-1"></i> 高血壓
+                </a>
+                    </div>
+                </div>
+            </div>
+        
+        <div id="medicine-search" class="p-4 bg-dark rounded-3 shadow">
+            <h2 class="h4 mb-3">藥名搜索</h2>
+            <ul class="nav nav-tabs mb-3" id="searchTypeTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="folder-tab" data-bs-toggle="tab" data-bs-target="#folder-search" 
+                            type="button" role="tab" aria-controls="folder-search" aria-selected="true">
+                        <i class="fas fa-folder me-1"></i> 資料夾搜索
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="filename-tab" data-bs-toggle="tab" data-bs-target="#filename-search" 
+                            type="button" role="tab" aria-controls="filename-search" aria-selected="false">
+                        <i class="fas fa-file-image me-1"></i> 檔名搜索
+                    </button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="searchTypeContent">
+                <!-- 資料夾搜索（原先的搜索方式） -->
+                <div class="tab-pane fade show active" id="folder-search" role="tabpanel" aria-labelledby="folder-tab">
+                    <form class="d-flex flex-column" action="{{ url_for('search') }}" method="post">
+                        <input type="hidden" name="search_type" value="folder">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control form-control-lg" name="keyword" placeholder="輸入器官或疾病關鍵字..." required>
+                            <button class="btn btn-info" type="submit">
+                                <i class="fas fa-search me-1"></i> 搜索資料夾
+                            </button>
+                        </div>
+                        <small class="text-muted">例如：心臟、肝臟、高血壓、糖尿病等</small>
+                    </form>
+                </div>
+                
+                <!-- 檔名搜索（新增的搜索方式） -->
+                <div class="tab-pane fade" id="filename-search" role="tabpanel" aria-labelledby="filename-tab">
+                    <form class="d-flex flex-column" action="{{ url_for('search') }}" method="post">
+                        <input type="hidden" name="search_type" value="filename">
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control form-control-lg" name="keyword" placeholder="輸入藥名關鍵字..." required>
+                            <button class="btn btn-warning" type="submit">
+                                <i class="fas fa-file-image me-1"></i> 搜索檔名
+                            </button>
+                        </div>
+                        <small class="text-muted">直接搜索藥名的檔名，不依賴資料夾分類</small>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-search fa-3x text-info mb-3"></i>
+                <h5 class="card-title">快速搜索</h5>
+                <p class="card-text">根據器官或疾病關鍵字，快速找到相關藥物資訊</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-images fa-3x text-info mb-3"></i>
+                <h5 class="card-title">藥物圖像</h5>
+                <p class="card-text">直觀查看藥物外觀，方便識別及確認</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-info-circle fa-3x text-info mb-3"></i>
+                <h5 class="card-title">基本資訊</h5>
+                <p class="card-text">提供藥物基本資訊，了解適用症狀及注意事項</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if main_folders %}
+<div class="container mt-5">
+    <h3 class="text-center mb-4">藥物資料夾</h3>
+    <div class="row justify-content-center">
+        {% for folder in main_folders %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ folder.name }}</h5>
+                    <a href="{{ url_for('view_folder', folder_id=folder.id) }}" class="btn btn-outline-primary btn-sm mt-3">
+                        開啟
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // 為搜索示例添加點擊事件追蹤
+    document.addEventListener('DOMContentLoaded', function() {
+        const exampleLinks = document.querySelectorAll('.card a.btn');
+        exampleLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                console.log('搜索示例點擊:', this.textContent.trim());
+            });
+        });
+    });
+</script>
+{% endblock %}
